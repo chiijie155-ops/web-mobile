@@ -3,25 +3,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#101014">
+    <meta name="theme-color" content="#fff7f7">
     <meta name="description" content="Temukan dan putar video favoritmu dengan pengalaman mobile yang imersif.">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="manifest" href="./manifest.webmanifest">
-    <title>VYBE — Temukan videomu</title>
+    <title>njie movie — Temukan videomu</title>
     <style>
       :root {
-        color-scheme: dark;
+        color-scheme: light;
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #101014;
-        color: #f7f5f2;
+        background: #fff;
+        color: #261b1e;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
-        --muted: #a4a0a9;
-        --line: rgba(255, 255, 255, .09);
-        --accent: #c5f467;
-        --surface: #19191f;
+        --muted: #76666b;
+        --line: rgba(105, 25, 40, .12);
+        --accent: #e52d48;
+        --accent-blue: #ff8291;
+        --accent-violet: #b82e54;
+        --surface: #fff;
       }
 
       * { box-sizing: border-box; }
@@ -32,8 +34,21 @@
         margin: 0;
         overflow-x: hidden;
         background:
-          radial-gradient(ellipse at 50% 0%, rgba(107, 120, 61, .09), transparent 36rem),
-          #101014;
+          radial-gradient(ellipse at 82% 18%, rgba(255, 93, 120, .1), transparent 30rem),
+          linear-gradient(180deg, #fff 0%, #fff9f9 68%, #fff 100%);
+      }
+
+      body::before {
+        position: fixed;
+        z-index: 0;
+        inset: -35%;
+        background:
+          radial-gradient(ellipse at 22% 30%, rgba(255, 89, 115, .09), transparent 30%),
+          radial-gradient(ellipse at 76% 34%, rgba(255, 176, 184, .14), transparent 28%),
+          radial-gradient(ellipse at 57% 77%, rgba(229, 45, 72, .06), transparent 31%);
+        content: "";
+        pointer-events: none;
+        animation: ambient 24s ease-in-out infinite alternate;
       }
 
       button, input { font: inherit; }
@@ -43,7 +58,7 @@
         outline-offset: 3px;
       }
 
-      .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+      .shell { position: relative; z-index: 1; width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
       .topbar {
         position: relative;
         z-index: 3;
@@ -58,7 +73,7 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        color: #fff;
+        color: #261b1e;
         font-size: 19px;
         font-weight: 850;
         letter-spacing: .12em;
@@ -72,7 +87,7 @@
         place-items: center;
         border-radius: 10px;
         background: var(--accent);
-        color: #161a0e;
+        color: #fff;
       }
 
       .brand-mark svg { width: 14px; height: 14px; }
@@ -81,18 +96,18 @@
         display: flex;
         align-items: center;
         gap: 7px;
-        color: #cbc9cd;
+        color: #76666b;
         font-size: 12px;
       }
 
-      .online-label.is-offline { color: #f0a29b; }
-      .online-label.is-offline .online-dot { background: #fa7e72; box-shadow: 0 0 12px rgba(250, 126, 114, .6); }
+      .online-label.is-offline { color: #bd243d; }
+      .online-label.is-offline .online-dot { background: #bd243d; box-shadow: 0 0 12px rgba(189, 36, 61, .3); }
       .online-dot {
         width: 7px;
         height: 7px;
         border-radius: 50%;
         background: var(--accent);
-        box-shadow: 0 0 12px rgba(197, 244, 103, .7);
+        box-shadow: 0 0 12px rgba(229, 45, 72, .32);
       }
 
       .install-button {
@@ -101,16 +116,16 @@
         align-items: center;
         gap: 7px;
         padding: 0 10px;
-        border: 1px solid rgba(197, 244, 103, .27);
+        border: 1px solid rgba(229, 45, 72, .2);
         border-radius: 11px;
-        background: rgba(197, 244, 103, .07);
+        background: #fff1f2;
         color: var(--accent);
         font-size: 12px;
         font-weight: 650;
         cursor: pointer;
       }
 
-      .install-button:hover { background: rgba(197, 244, 103, .14); }
+      .install-button:hover { background: #ffe4e7; }
       .install-button svg { width: 15px; height: 15px; }
 
       .icon-button {
@@ -146,46 +161,121 @@
         perspective: 700px;
       }
 
-      .orb {
+      .music-halo {
         position: absolute;
-        width: clamp(240px, 38vw, 430px);
+        top: 51%;
+        left: 56%;
+        width: clamp(260px, 38vw, 430px);
         aspect-ratio: 1;
-        top: 50%;
-        left: 52%;
-        border: 1px solid rgba(255, 255, 255, .11);
-        border-radius: 48% 52% 62% 38% / 44% 42% 58% 56%;
+        border: 1px solid rgba(229, 45, 72, .19);
+        border-radius: 50%;
+        transform: translate3d(calc(-50% + var(--parallax-x, 0px)), calc(-50% + var(--scroll-y, 0px)), 0) scaleY(.68);
+        animation: halo-pulse 5s ease-in-out infinite alternate;
+      }
+
+      .music-halo::before,
+      .music-halo::after {
+        position: absolute;
+        inset: 9%;
+        border: 1px dashed rgba(229, 45, 72, .2);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .music-halo::after { inset: 19%; border-style: solid; opacity: .7; }
+
+      .vinyl-disc {
+        position: absolute;
+        top: 52%;
+        left: 56%;
+        width: clamp(220px, 31vw, 350px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(229, 45, 72, .14);
+        border-radius: 50%;
         background:
-          radial-gradient(ellipse at 32% 26%, rgba(245, 255, 208, .88), transparent 8%),
-          radial-gradient(ellipse at 34% 30%, #c7ef84 0, #9fb85e 14%, #555c39 34%, #25252a 62%, #151519 76%);
-        box-shadow: inset -26px -32px 55px rgba(0, 0, 0, .62), 0 0 105px rgba(170, 197, 106, .12);
-        transform: translate3d(calc(-50% + var(--parallax-x, 0px)), calc(-50% + var(--parallax-y, 0px) + var(--scroll-y, 0px)), 0) rotate(-23deg);
-        animation: drift 11s ease-in-out infinite;
+          radial-gradient(circle, #fff 0 5%, #e52d48 5.5% 13%, transparent 13.5%),
+          repeating-radial-gradient(circle, rgba(184, 46, 84, .09) 0 2px, rgba(255, 255, 255, .55) 3px 5px),
+          linear-gradient(145deg, #fff 8%, #ffe1e5 45%, #ffd1d8 100%);
+        box-shadow: 0 26px 70px rgba(150, 34, 55, .14), inset 0 0 25px rgba(255, 255, 255, .8);
+        transform: translate3d(calc(-50% + var(--parallax-x, 0px)), calc(-50% + var(--scroll-y, 0px)), 0);
+        rotate: -12deg;
+        animation: vinyl-spin 28s linear infinite;
         will-change: transform;
       }
 
-      .orb::after {
+      .music-symbol {
         position: absolute;
-        inset: 16% -18%;
-        border: 1px solid rgba(223, 244, 176, .42);
+        top: 51%;
+        left: 56%;
+        display: grid;
+        width: clamp(124px, 18vw, 190px);
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .75);
         border-radius: 50%;
-        content: "";
-        transform: rotate(-24deg);
+        background: linear-gradient(145deg, #ff8291, #e52d48 58%, #b91f3d);
+        box-shadow: 0 22px 55px rgba(198, 29, 59, .25), inset 0 2px 8px rgba(255, 255, 255, .45);
+        transform: translate3d(calc(-50% + var(--parallax-x, 0px)), calc(-50% + var(--parallax-y, 0px) + var(--scroll-y, 0px)), 0);
+        rotate: -8deg;
+        animation: note-sway 5s ease-in-out infinite alternate;
+        will-change: transform;
       }
+
+      .music-symbol svg { width: 48%; height: 48%; filter: drop-shadow(0 5px 8px rgba(112, 14, 35, .22)); }
+
+      .floating-note {
+        position: absolute;
+        display: grid;
+        width: clamp(38px, 5vw, 58px);
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgba(229, 45, 72, .12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .83);
+        box-shadow: 0 12px 30px rgba(150, 34, 55, .11);
+        transform: translate3d(calc(-50% + var(--parallax-x, 0px)), calc(-50% + var(--parallax-y, 0px) + var(--scroll-y, 0px)), 0);
+        animation: note-bob 4.5s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+
+      .floating-note svg { width: 55%; height: 55%; fill: var(--accent); }
+      .floating-note-one { top: 24%; left: 84%; }
+      .floating-note-two { top: 76%; left: 34%; width: clamp(30px, 4vw, 44px); animation-delay: -1.8s; }
+
+      .video-symbol {
+        position: absolute;
+        top: 69%;
+        left: 83%;
+        display: grid;
+        width: clamp(58px, 8vw, 82px);
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgba(229, 45, 72, .16);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, .92);
+        box-shadow: 0 16px 38px rgba(150, 34, 55, .16);
+        transform: translate3d(calc(-50% + var(--parallax-x, 0px)), calc(-50% + var(--parallax-y, 0px) + var(--scroll-y, 0px)), 0);
+        rotate: 8deg;
+        animation: video-float 4s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+
+      .video-symbol svg { width: 52%; height: 52%; }
 
       .spark {
         position: absolute;
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: #e3fcae;
-        box-shadow: 0 0 14px #d2f28f;
+        background: #ff8291;
+        box-shadow: 0 0 14px rgba(229, 45, 72, .5);
       }
 
-      .spark-one { top: 19%; left: 35%; }
-      .spark-two { top: 73%; left: 83%; width: 3px; height: 3px; }
-      .spark-three { top: 29%; left: 88%; width: 4px; height: 4px; }
+      .spark-one { top: 19%; left: 35%; animation: twinkle 2.4s ease-in-out infinite; }
+      .spark-two { top: 73%; left: 83%; width: 3px; height: 3px; animation: twinkle 3s ease-in-out .7s infinite; }
+      .spark-three { top: 29%; left: 88%; width: 4px; height: 4px; animation: twinkle 2.7s ease-in-out 1.2s infinite; }
 
-      .hero-copy { max-width: 580px; }
+      .hero-copy { max-width: 580px; animation: rise-in .7s both; }
       .eyebrow {
         display: inline-flex;
         align-items: center;
@@ -208,7 +298,12 @@
         line-height: .99;
       }
 
-      h1 span { color: var(--accent); }
+      h1 span {
+        background: linear-gradient(105deg, var(--accent) 4%, var(--accent-blue) 56%, var(--accent-violet) 100%);
+        background-clip: text;
+        color: transparent;
+        -webkit-background-clip: text;
+      }
       .hero-description {
         max-width: 405px;
         margin: 20px 0 26px;
@@ -276,12 +371,54 @@
         color: #aaa7ae;
         font-size: 11px;
         cursor: pointer;
-        transition: color .2s, border-color .2s;
+        transition: color .2s, border-color .2s, background .2s, transform .2s;
       }
 
-      .query-chip:hover { border-color: rgba(197, 244, 103, .5); color: var(--accent); }
+      .query-chip:hover { transform: translateY(-2px); border-color: rgba(121, 228, 223, .5); background: rgba(121, 228, 223, .07); color: var(--accent-blue); }
 
-      .results-section { min-height: 200px; padding: 10px 0 72px; }
+      .results-section { min-height: 200px; padding: 10px 0 72px; scroll-margin-top: 20px; }
+      .view-tabs {
+        display: flex;
+        width: fit-content;
+        gap: 5px;
+        margin: 0 0 23px;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, .035);
+      }
+
+      .view-tab {
+        display: inline-flex;
+        min-height: 36px;
+        align-items: center;
+        gap: 8px;
+        padding: 0 13px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #96939c;
+        font-size: 12px;
+        font-weight: 620;
+        cursor: pointer;
+        transition: color .2s, background .2s, transform .2s;
+      }
+
+      .view-tab:hover { transform: translateY(-1px); color: white; }
+      .view-tab[aria-selected="true"] { background: linear-gradient(110deg, rgba(197, 244, 103, .16), rgba(121, 228, 223, .1)); color: var(--accent); }
+      .history-count {
+        display: grid;
+        min-width: 19px;
+        height: 19px;
+        padding: 0 5px;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .08);
+        color: #d3d0d7;
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+
       .section-heading {
         display: flex;
         align-items: end;
@@ -292,6 +429,18 @@
 
       .section-heading h2 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.035em; }
       .result-meta { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+      .clear-history {
+        min-height: 35px;
+        padding: 0 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, .035);
+        color: #aaa7ae;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      .clear-history:hover { border-color: rgba(250, 126, 114, .45); color: #ff9a91; }
       .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; }
       .video-card {
         min-width: 0;
@@ -302,10 +451,11 @@
         background: transparent;
         text-align: left;
         cursor: pointer;
-        animation: appear .45s both;
+        animation: card-in .5s both;
       }
 
       .video-card:hover .thumbnail img { transform: scale(1.045); }
+      .video-card:active { transform: scale(.985); }
       .thumbnail {
         position: relative;
         display: block;
@@ -363,6 +513,7 @@
       }
 
       .channel-title { overflow: hidden; margin: 5px 0 0; color: #89868e; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+      .watched-time { margin: 4px 0 0; color: #77747c; font-size: 10px; }
       .status-panel {
         display: grid;
         min-height: 230px;
@@ -432,6 +583,23 @@
       }
 
       .footer p { margin: 0; }
+      .toast {
+        position: fixed;
+        z-index: 12;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: max(18px, env(safe-area-inset-bottom));
+        max-width: min(360px, calc(100vw - 32px));
+        padding: 12px 15px;
+        border: 1px solid rgba(250, 126, 114, .35);
+        border-radius: 12px;
+        background: #242025;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, .38);
+        color: #ffb0a7;
+        font-size: 12px;
+        line-height: 1.5;
+        animation: rise-in .25s both;
+      }
+
       .modal-backdrop {
         position: fixed;
         z-index: 10;
@@ -488,14 +656,101 @@
       .player-modal { width: min(100%, 900px); padding: 16px; }
       .player-top { display: flex; align-items: start; justify-content: space-between; gap: 18px; padding: 3px 3px 13px; }
       .player-top h2 { max-width: 760px; font-size: 15px; line-height: 1.5; }
+      .player-actions { display: flex; flex: 0 0 auto; gap: 8px; }
       .player-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 11px; background: #09090b; }
       .player-caption { margin: 11px 3px 2px; color: #908d95; font-size: 11px; }
+      .player-docked {
+        display: block;
+        padding: 0;
+        background: transparent;
+        backdrop-filter: none;
+        pointer-events: none;
+        animation: none;
+      }
+
+      .player-docked .player-modal {
+        position: absolute;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+        width: min(360px, calc(100vw - 24px));
+        padding: 12px;
+        pointer-events: auto;
+      }
+
+      .player-docked .player-top { gap: 10px; padding: 0 0 9px; }
+      .player-docked .player-top h2 { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+      .player-docked .player-actions { gap: 6px; }
+      .player-docked .icon-button { width: 34px; height: 34px; }
+      .player-docked #minimize-player-button .minimize-icon,
+      #minimize-player-button .restore-icon { display: none; }
+      .player-docked #minimize-player-button .restore-icon { display: initial; }
+      .player-docked .player-frame { border-radius: 8px; }
+      .player-docked .player-caption { display: none; }
       [hidden] { display: none !important; }
 
-      @keyframes drift {
-        0%, 100% { margin-top: 0; }
-        50% { margin-top: -13px; }
-      }
+      .icon-button { border-color: var(--line); background: #fff; color: #332328; box-shadow: 0 3px 12px rgba(100, 25, 40, .05); }
+      .icon-button:hover { border-color: rgba(229, 45, 72, .35); background: #fff1f2; }
+      .hero-copy { position: relative; z-index: 1; }
+      .eyebrow { color: #c72442; }
+      .eyebrow::before { background: #e52d48; }
+      h1 span { background-image: linear-gradient(105deg, #e52d48 4%, #ff8291 56%, #b82e54 100%); }
+      .hero-description { color: #706267; }
+      .search-form { border-color: rgba(105, 25, 40, .14); background: rgba(255, 255, 255, .92); box-shadow: 0 16px 50px rgba(119, 31, 51, .1); }
+      .search-form:focus-within { border-color: rgba(229, 45, 72, .48); box-shadow: 0 0 0 3px rgba(229, 45, 72, .09); }
+      .search-icon { color: #a28f95; }
+      .search-form input { color: #261b1e; }
+      .search-form input::placeholder { color: #9c8b90; }
+      .search-button { background: #e52d48; color: #fff; }
+      .search-button:hover { background: #c91f3d; }
+      .quick-label { color: #88777d; }
+      .query-chip { border-color: rgba(105, 25, 40, .12); background: #fff; color: #76666b; }
+      .query-chip:hover { border-color: rgba(229, 45, 72, .36); background: #fff1f2; color: #c72442; }
+      .view-tabs { border-color: rgba(105, 25, 40, .1); background: rgba(255, 255, 255, .88); box-shadow: 0 5px 18px rgba(100, 25, 40, .04); }
+      .view-tab { color: #76666b; }
+      .view-tab:hover { color: #a91f39; }
+      .view-tab[aria-selected="true"] { background: linear-gradient(110deg, #ffe5e8, #fff2f3); color: #c72442; }
+      .history-count { background: #ffe4e7; color: #a91f39; }
+      .section-heading h2 { color: #332328; }
+      .clear-history { border-color: rgba(105, 25, 40, .12); background: #fff; color: #76666b; }
+      .clear-history:hover { border-color: rgba(189, 36, 61, .38); color: #bd243d; }
+      .thumbnail { border-color: rgba(105, 25, 40, .08); background: #fff1f2; }
+      .play-icon { border-color: rgba(255, 255, 255, .75); background: rgba(180, 26, 56, .76); color: #fff; }
+      .channel-avatar { background: #ffe4e7; color: #c72442; }
+      .video-title { color: #332328; }
+      .channel-title { color: #817178; }
+      .watched-time { color: #928187; }
+      .status-panel { border-color: rgba(105, 25, 40, .15); background: linear-gradient(135deg, #fff, #fff7f7); }
+      .status-icon { border-color: rgba(229, 45, 72, .16); background: #fff0f2; color: #d22543; }
+      .status-panel p { color: #76666b; }
+      .status-action { border-color: rgba(229, 45, 72, .24); background: #fff0f2; color: #c72442; }
+      .status-action:hover { background: #ffe1e5; }
+      .spinner { border-color: rgba(229, 45, 72, .18); border-top-color: #e52d48; }
+      .footer { border-color: rgba(105, 25, 40, .1); color: #88777d; }
+      .toast { border-color: rgba(189, 36, 61, .2); background: #fff; box-shadow: 0 14px 40px rgba(80, 15, 30, .16); color: #ae213b; }
+      .modal-backdrop { background: rgba(59, 16, 27, .38); }
+      .modal { border-color: rgba(105, 25, 40, .1); background: #fff; box-shadow: 0 24px 90px rgba(80, 15, 30, .2); color: #332328; }
+      .modal-copy { color: #76666b; }
+      .modal-copy a { color: #c72442; }
+      .modal label { color: #4b3b40; }
+      .key-input { border-color: rgba(105, 25, 40, .14); background: #fffafa; color: #261b1e; }
+      .modal-note { color: #88777d; }
+      .modal-error { color: #bd243d; }
+      .install-steps { color: #66565c; }
+      .install-steps strong { color: #332328; }
+      .secondary-button { border-color: rgba(105, 25, 40, .14); color: #66565c; }
+      .player-modal { background: #fff; }
+      .player-top h2 { color: #332328; }
+      .player-caption { color: #76666b; }
+
+      @keyframes twinkle { 0%, 100% { opacity: .35; scale: .75; } 50% { opacity: 1; scale: 1.4; } }
+      @keyframes ambient { to { transform: translate3d(3%, -2%, 0) rotate(5deg); } }
+      @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes halo-pulse { from { opacity: .55; scale: .97; } to { opacity: 1; scale: 1.03; } }
+      @keyframes vinyl-spin { to { rotate: 348deg; } }
+      @keyframes note-sway { from { rotate: -8deg; scale: 1; } to { rotate: 7deg; scale: 1.04; } }
+      @keyframes note-bob { from { translate: 0 -7px; } to { translate: 0 9px; } }
+      @keyframes video-float { from { rotate: 5deg; scale: 1; } to { rotate: 12deg; scale: 1.06; } }
 
       @keyframes appear {
         from { opacity: 0; transform: translateY(8px); }
@@ -513,7 +768,11 @@
         .topbar { min-height: 66px; }
         .hero { min-height: 440px; padding: 45px 0 39px; }
         .hero-art { inset: 20px -135px 0 35%; opacity: .68; }
-        .orb { width: clamp(230px, 68vw, 360px); top: 29%; left: 68%; }
+        .music-halo { top: 34%; left: 68%; width: clamp(270px, 76vw, 370px); }
+        .vinyl-disc { top: 32%; left: 68%; width: clamp(235px, 70vw, 330px); }
+        .music-symbol { top: 29%; left: 68%; width: clamp(130px, 38vw, 170px); }
+        .floating-note-one { top: 17%; left: 84%; }
+        .floating-note-two { top: 52%; left: 82%; width: 48px; }
         .hero-copy { position: relative; z-index: 1; padding-top: 108px; }
         .hero-description { max-width: 360px; }
         .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px 12px; }
@@ -521,10 +780,14 @@
         .video-title { font-size: 12px; }
         .video-info { gap: 8px; }
         .channel-avatar { width: 27px; height: 27px; }
+        .view-tabs { width: 100%; }
+        .view-tab { flex: 1; justify-content: center; }
       }
 
       @media (max-width: 390px) {
         .shell { width: calc(100% - 28px); }
+        .brand { gap: 7px; font-size: 15px; letter-spacing: .06em; }
+        .brand-mark { width: 28px; height: 28px; }
         .hero { min-height: 430px; }
         h1 { font-size: 43px; }
         .hero-description { font-size: 13px; }
@@ -533,6 +796,8 @@
         .search-button svg { display: none; }
         .quick-searches { gap: 6px; }
         .query-chip { padding: 6px 8px; }
+        .section-heading { align-items: start; }
+        .clear-history { flex: 0 0 auto; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -548,11 +813,11 @@
   <body>
     <div class="shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="VYBE beranda">
+        <a class="brand" href="#" aria-label="njie movie beranda">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.8c0-.7.8-1.1 1.4-.7l6 4.2a.9.9 0 0 1 0 1.4l-6 4.2c-.6.4-1.4 0-1.4-.7V3.8Z"/></svg>
           </span>
-          VYBE
+          njie movie
         </a>
         <div class="top-actions">
           <button class="install-button" id="install-button" type="button" hidden>
@@ -569,7 +834,23 @@
       <main>
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-art" id="hero-art" aria-hidden="true">
-            <div class="orb" id="parallax-orb"></div>
+            <div class="music-halo" data-parallax-depth="0.35"></div>
+            <div class="vinyl-disc" data-parallax-depth="0.62"></div>
+            <div class="music-symbol" data-parallax-depth="1">
+              <svg viewBox="0 0 64 64" fill="white" aria-hidden="true"><path d="M37 9v32.5a8.5 8.5 0 1 1-5-7.8V20l23-5v28.5a8.5 8.5 0 1 1-5-7.8V9l-13 3Z"/></svg>
+            </div>
+            <div class="floating-note floating-note-one" data-parallax-depth="1.25">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 9v32.5a8.5 8.5 0 1 1-5-7.8V20l23-5v28.5a8.5 8.5 0 1 1-5-7.8V9l-13 3Z"/></svg>
+            </div>
+            <div class="floating-note floating-note-two" data-parallax-depth="0.8">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 9v32.5a8.5 8.5 0 1 1-5-7.8V20l23-5v28.5a8.5 8.5 0 1 1-5-7.8V9l-13 3Z"/></svg>
+            </div>
+            <div class="video-symbol" data-parallax-depth="1.1">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="4" y="9" width="40" height="30" rx="8" fill="#e52d48"/>
+                <path d="m20 17 12 7-12 7V17Z" fill="#fff"/>
+              </svg>
+            </div>
             <i class="spark spark-one"></i><i class="spark spark-two"></i><i class="spark spark-three"></i>
           </div>
           <div class="hero-copy">
@@ -594,13 +875,25 @@
         </section>
 
         <section class="results-section" aria-labelledby="results-title" aria-live="polite">
+          <div class="view-tabs" role="tablist" aria-label="Jelajahi video">
+            <button class="view-tab" id="explore-tab" type="button" role="tab" aria-selected="true" aria-controls="results-content" data-view="explore">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              Jelajahi
+            </button>
+            <button class="view-tab" id="history-tab" type="button" role="tab" aria-selected="false" aria-controls="results-content" data-view="history">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Riwayat
+              <span class="history-count" id="history-count">0</span>
+            </button>
+          </div>
           <div class="section-heading">
             <div>
               <h2 id="results-title">Siap untuk dijelajahi?</h2>
               <p class="result-meta" id="result-meta">Cari topik favoritmu untuk menemukan video baru.</p>
             </div>
+            <button class="clear-history" id="clear-history-button" type="button" hidden>Hapus riwayat</button>
           </div>
-          <div id="results-content">
+          <div id="results-content" role="tabpanel" aria-labelledby="explore-tab" tabindex="0">
             <div class="status-panel">
               <div class="status-content">
                 <span class="status-icon" aria-hidden="true">
@@ -615,10 +908,12 @@
       </main>
 
       <footer class="footer">
-        <p>VYBE <span aria-hidden="true">·</span> Temukan video favoritmu</p>
+        <p>njie movie <span aria-hidden="true">·</span> Temukan video favoritmu</p>
         <p>Didukung oleh YouTube</p>
       </footer>
     </div>
+
+    <div class="toast" id="app-toast" role="status" hidden></div>
 
     <div class="modal-backdrop" id="settings-modal" hidden>
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
@@ -628,29 +923,20 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
           </button>
         </div>
-        <p class="modal-copy">Tambahkan API key YouTube Data API v3 agar hasil pencarian tampil langsung di sini. Belum punya key? <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener noreferrer">Aktifkan YouTube Data API</a> di Google Cloud Console.</p>
-        <form id="settings-form">
-          <label for="api-key-input">YouTube API key</label>
-          <input class="key-input" id="api-key-input" type="password" placeholder="Masukkan API key" autocomplete="off" spellcheck="false">
-          <p class="modal-note">Key disimpan hanya di browser ini. Batasi key dengan HTTP referrer dan kuota API di Google Cloud Console.</p>
-          <p class="modal-error" id="settings-error" role="alert"></p>
-          <div class="modal-actions">
-            <button class="secondary-button" id="remove-key-button" type="button">Hapus key</button>
-            <button class="search-button" type="submit">Simpan key</button>
-          </div>
-        </form>
+        <p class="modal-copy" id="backend-status" role="status">Memeriksa konfigurasi pencarian...</p>
+        <p class="modal-note">API key dikelola di server dan tidak dikirimkan ke browser. Untuk mengubahnya, perbarui konfigurasi backend.</p>
       </section>
     </div>
 
     <div class="modal-backdrop" id="install-modal" hidden>
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="install-title">
         <div class="modal-heading">
-          <h2 id="install-title">Pasang VYBE di iPhone</h2>
+          <h2 id="install-title">Pasang njie movie di iPhone</h2>
           <button class="icon-button" type="button" data-close-install aria-label="Tutup">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
           </button>
         </div>
-        <p class="modal-copy">Tambahkan VYBE ke layar utama agar mudah dibuka seperti aplikasi.</p>
+        <p class="modal-copy">Tambahkan njie movie ke layar utama agar mudah dibuka seperti aplikasi.</p>
         <ol class="install-steps">
           <li>Ketuk tombol <strong>Bagikan</strong> di Safari.</li>
           <li>Pilih <strong>Tambahkan ke Layar Utama</strong>.</li>
@@ -663,9 +949,18 @@
       <section class="modal player-modal" role="dialog" aria-modal="true" aria-labelledby="player-title">
         <div class="player-top">
           <h2 id="player-title"></h2>
-          <button class="icon-button" type="button" data-close-player aria-label="Tutup pemutar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
-          </button>
+          <div class="player-actions">
+            <button class="icon-button" id="wake-lock-button" type="button" aria-label="Layar tetap menyala" title="Layar tetap menyala" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z"/><path d="M12 6v4l3 2"/></svg>
+            </button>
+            <button class="icon-button" id="minimize-player-button" type="button" aria-label="Minimalkan, video tetap diputar" title="Minimalkan, video tetap diputar">
+              <svg class="minimize-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+              <svg class="restore-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5v3m14-3h-3m3 0v3M5 18v3h3m8 0h3v-3"/></svg>
+            </button>
+            <button class="icon-button" type="button" data-close-player aria-label="Hentikan dan tutup pemutar" title="Hentikan dan tutup pemutar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+            </button>
+          </div>
         </div>
         <iframe class="player-frame" id="player-frame" title="Pemutar video YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <p class="player-caption">Video diputar melalui YouTube.</p>
@@ -673,16 +968,18 @@
     </div>
 
     <script>
-      const API_KEY_STORAGE = "vybe-youtube-api-key";
+      const WATCH_HISTORY_STORAGE = "vybe-watch-history";
+      const MAX_WATCH_HISTORY = 30;
       const form = document.querySelector("#search-form");
       const searchInput = document.querySelector("#search-input");
       const resultsTitle = document.querySelector("#results-title");
       const resultMeta = document.querySelector("#result-meta");
       const resultsContent = document.querySelector("#results-content");
+      const historyCount = document.querySelector("#history-count");
+      const clearHistoryButton = document.querySelector("#clear-history-button");
+      const appToast = document.querySelector("#app-toast");
       const settingsModal = document.querySelector("#settings-modal");
-      const settingsForm = document.querySelector("#settings-form");
-      const apiKeyInput = document.querySelector("#api-key-input");
-      const settingsError = document.querySelector("#settings-error");
+      const backendStatus = document.querySelector("#backend-status");
       const playerModal = document.querySelector("#player-modal");
       const playerFrame = document.querySelector("#player-frame");
       const playerTitle = document.querySelector("#player-title");
@@ -692,48 +989,185 @@
       const connectionLabel = document.querySelector("#connection-label");
       let activeController;
       let deferredInstallPrompt;
+      let activeView = "explore";
+      let exploreSnapshot;
+      let toastTimeout;
+      let wakeLock = null;
+      let playerCurrentTime = 0;
+      let pendingSeek = 0;
 
-      function getApiKey() {
-        try {
-          return localStorage.getItem(API_KEY_STORAGE) || "";
-        } catch (error) {
-          console.error("Tidak dapat membaca API key dari penyimpanan browser.", error);
-          return "";
-        }
+      try {
+        localStorage.removeItem("vybe-youtube-api-key");
+      } catch (error) {
+        console.error("API key lama tidak dapat dihapus dari penyimpanan browser.", error);
       }
 
-      function setApiKey(key) {
-        try {
-          localStorage.setItem(API_KEY_STORAGE, key);
-        } catch (error) {
-          console.error("Tidak dapat menyimpan API key di browser.", error);
-          settingsError.textContent = "Penyimpanan browser tidak tersedia. Periksa pengaturan privasi browser.";
-          return false;
-        }
-        return true;
-      }
-
-      function removeApiKey() {
-        try {
-          localStorage.removeItem(API_KEY_STORAGE);
-        } catch (error) {
-          console.error("Tidak dapat menghapus API key dari browser.", error);
-          settingsError.textContent = "Key tidak dapat dihapus. Periksa pengaturan privasi browser.";
-          return false;
-        }
-        return true;
-      }
-
-      function openSettings() {
-        apiKeyInput.value = getApiKey();
-        settingsError.textContent = "";
+      async function openSettings() {
         settingsModal.hidden = false;
-        apiKeyInput.focus();
+        settingsModal.querySelector("[data-close-modal]").focus();
+        backendStatus.textContent = "Memeriksa konfigurasi pencarian...";
+        try {
+          const response = await fetch("/api/health", { cache: "no-store" });
+          if (!response.ok) throw new Error("Status server tidak tersedia.");
+          const status = await response.json();
+          backendStatus.textContent = status.configured
+            ? "Pencarian YouTube siap digunakan."
+            : "API key belum dikonfigurasi di backend.";
+        } catch (error) {
+          console.error("Status backend pencarian tidak dapat diperiksa.", error);
+          backendStatus.textContent = "Backend belum terhubung. Jalankan server aplikasi untuk mengaktifkan pencarian.";
+        }
       }
 
       function closeSettings() {
         settingsModal.hidden = true;
         document.querySelector("#settings-button").focus();
+      }
+
+      function readWatchHistory() {
+        let storedHistory;
+        try {
+          storedHistory = localStorage.getItem(WATCH_HISTORY_STORAGE);
+        } catch (error) {
+          console.error("Tidak dapat membaca riwayat tontonan.", error);
+          throw new Error("Riwayat tontonan tidak dapat dibaca dari penyimpanan browser.");
+        }
+
+        if (!storedHistory) return [];
+        try {
+          const history = JSON.parse(storedHistory);
+          if (!Array.isArray(history)) throw new Error("Format riwayat tidak valid.");
+          return history
+            .filter((video) => video && typeof video.videoId === "string" && typeof video.title === "string")
+            .slice(0, MAX_WATCH_HISTORY);
+        } catch (error) {
+          console.error("Data riwayat tontonan tidak valid.", error);
+          throw new Error("Data riwayat tontonan rusak. Hapus riwayat untuk mulai lagi.");
+        }
+      }
+
+      function updateHistoryCount() {
+        try {
+          historyCount.textContent = String(readWatchHistory().length);
+          historyCount.removeAttribute("title");
+        } catch (error) {
+          historyCount.textContent = "!";
+          historyCount.title = error.message;
+        }
+      }
+
+      function formatWatchedTime(timestamp) {
+        const seconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+        const units = [
+          ["year", 31536000],
+          ["month", 2592000],
+          ["day", 86400],
+          ["hour", 3600],
+          ["minute", 60]
+        ];
+        const formatter = new Intl.RelativeTimeFormat("id", { numeric: "auto" });
+        for (const [unit, size] of units) {
+          if (seconds >= size) return formatter.format(-Math.floor(seconds / size), unit);
+        }
+        return "Baru saja";
+      }
+
+      function showToast(message) {
+        appToast.textContent = message;
+        appToast.hidden = false;
+        window.clearTimeout(toastTimeout);
+        toastTimeout = window.setTimeout(() => {
+          appToast.hidden = true;
+        }, 4500);
+      }
+
+      function renderWatchHistory() {
+        resultsTitle.textContent = "Riwayat tontonan";
+        try {
+          const history = readWatchHistory();
+          historyCount.textContent = String(history.length);
+          clearHistoryButton.hidden = history.length === 0;
+          resultMeta.textContent = history.length
+            ? `${history.length} video terakhir yang kamu putar · tersimpan di perangkat ini`
+            : "Video yang kamu putar akan tersimpan di sini.";
+          if (!history.length) {
+            renderStatus(
+              "Belum ada riwayat tontonan",
+              "Putar video apa pun, lalu temukan lagi dengan mudah di sini.",
+              { actionLabel: "Jelajahi video", actionHandler: () => switchView("explore") }
+            );
+            return;
+          }
+          renderVideoCards(history);
+        } catch (error) {
+          clearHistoryButton.hidden = false;
+          resultMeta.textContent = "Riwayat tidak dapat dimuat.";
+          renderStatus("Riwayat belum tersedia", error.message);
+        }
+      }
+
+      function switchView(view) {
+        if (view === activeView) return;
+        if (activeView === "explore") {
+          exploreSnapshot = {
+            title: resultsTitle.textContent,
+            meta: resultMeta.textContent,
+            content: Array.from(resultsContent.childNodes, (node) => node.cloneNode(true))
+          };
+        }
+
+        activeView = view;
+        document.querySelectorAll(".view-tab").forEach((tab) => {
+          const isSelected = tab.dataset.view === view;
+          tab.setAttribute("aria-selected", String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+        });
+        resultsContent.setAttribute("aria-labelledby", `${view}-tab`);
+
+        if (view === "history") {
+          renderWatchHistory();
+          return;
+        }
+
+        clearHistoryButton.hidden = true;
+        if (exploreSnapshot) {
+          resultsTitle.textContent = exploreSnapshot.title;
+          resultMeta.textContent = exploreSnapshot.meta;
+          resultsContent.replaceChildren(...exploreSnapshot.content.map((node) => node.cloneNode(true)));
+        }
+      }
+
+      function saveWatchedVideo(video) {
+        const videoId = video.id || video.videoId;
+        const history = readWatchHistory();
+        const entry = {
+          videoId,
+          title: video.title,
+          channelTitle: video.channelTitle || "YouTube",
+          thumbnailUrl: video.thumbnailUrl || `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`,
+          watchedAt: Date.now()
+        };
+        const updatedHistory = [entry, ...history.filter((item) => item.videoId !== videoId)]
+          .slice(0, MAX_WATCH_HISTORY);
+        try {
+          localStorage.setItem(WATCH_HISTORY_STORAGE, JSON.stringify(updatedHistory));
+        } catch (error) {
+          console.error("Tidak dapat menyimpan riwayat tontonan.", error);
+          throw new Error("Riwayat tontonan tidak dapat disimpan di perangkat ini.");
+        }
+        historyCount.textContent = String(updatedHistory.length);
+      }
+
+      function clearWatchHistory() {
+        if (!window.confirm("Hapus semua riwayat tontonan dari perangkat ini?")) return;
+        try {
+          localStorage.removeItem(WATCH_HISTORY_STORAGE);
+        } catch (error) {
+          console.error("Tidak dapat menghapus riwayat tontonan.", error);
+          showToast(error.message || "Riwayat tontonan tidak dapat dihapus.");
+          return;
+        }
+        renderWatchHistory();
       }
 
       function renderStatus(title, message, options = {}) {
@@ -776,22 +1210,27 @@
         resultsContent.append(panel);
       }
 
-      function renderVideos(videos) {
+      function renderVideoCards(videos) {
         const grid = document.createElement("div");
         grid.className = "video-grid";
         videos.forEach((video, index) => {
-          const id = video.id.videoId;
-          const snippet = video.snippet;
+          const videoId = video.id || video.videoId;
+          const titleText = video.title;
+          const channelTitle = video.channelTitle || "YouTube";
           const card = document.createElement("button");
           card.type = "button";
           card.className = "video-card";
           card.style.animationDelay = `${Math.min(index * 45, 360)}ms`;
-          card.setAttribute("aria-label", `Putar ${snippet.title} oleh ${snippet.channelTitle}`);
+          card.dataset.videoId = videoId;
+          card.dataset.videoTitle = titleText;
+          card.dataset.channelTitle = channelTitle;
+          card.dataset.thumbnailUrl = video.thumbnailUrl || "";
+          card.setAttribute("aria-label", `Putar ${titleText} oleh ${channelTitle}`);
 
           const thumbnail = document.createElement("span");
           thumbnail.className = "thumbnail";
           const image = document.createElement("img");
-          image.src = snippet.thumbnails.high?.url || snippet.thumbnails.medium?.url || snippet.thumbnails.default.url;
+          image.src = video.thumbnailUrl || `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
           image.alt = "";
           image.loading = "lazy";
           const play = document.createElement("span");
@@ -804,22 +1243,38 @@
           info.className = "video-info";
           const avatar = document.createElement("span");
           avatar.className = "channel-avatar";
-          avatar.textContent = snippet.channelTitle.trim().charAt(0).toUpperCase() || "Y";
+          avatar.textContent = channelTitle.trim().charAt(0).toUpperCase() || "Y";
           const text = document.createElement("span");
           text.style.minWidth = "0";
           const title = document.createElement("span");
           title.className = "video-title";
-          title.textContent = snippet.title;
+          title.textContent = titleText;
           const channel = document.createElement("span");
           channel.className = "channel-title";
-          channel.textContent = snippet.channelTitle;
+          channel.textContent = channelTitle;
           text.append(title, channel);
+          if (Number.isFinite(video.watchedAt)) {
+            const watchedAt = document.createElement("span");
+            watchedAt.className = "watched-time";
+            watchedAt.textContent = `Ditonton ${formatWatchedTime(video.watchedAt)}`;
+            text.append(watchedAt);
+          }
           info.append(avatar, text);
           card.append(thumbnail, info);
-          card.addEventListener("click", () => openPlayer(id, snippet.title));
           grid.append(card);
         });
         resultsContent.replaceChildren(grid);
+      }
+
+      function renderVideos(videos) {
+        renderVideoCards(videos.map((video) => ({
+          id: video.id.videoId,
+          title: video.snippet.title,
+          channelTitle: video.snippet.channelTitle,
+          thumbnailUrl: video.snippet.thumbnails.high?.url
+            || video.snippet.thumbnails.medium?.url
+            || video.snippet.thumbnails.default.url
+        })));
       }
 
       async function searchVideos(query) {
@@ -829,58 +1284,28 @@
           return;
         }
 
+        switchView("explore");
         searchInput.value = normalizedQuery;
         resultsTitle.textContent = `Hasil untuk “${normalizedQuery}”`;
         resultMeta.textContent = "Mencari video yang paling relevan di YouTube...";
         renderStatus("Sedang mencari video", "Sebentar ya, kami sedang mengambil hasil pencarian terbaru.", { loading: true });
 
-        const apiKey = getApiKey();
-        if (!apiKey) {
-          const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(normalizedQuery)}`;
-          resultMeta.textContent = "Tambahkan API key untuk melihat hasil di aplikasi.";
-          renderStatus(
-            "Hubungkan YouTube untuk mencari",
-            "Pencarian langsung membutuhkan API key YouTube Data API v3. Kamu juga bisa mencari langsung di situs YouTube.",
-            { actionLabel: "Atur API key", actionHandler: openSettings }
-          );
-          const searchAction = document.createElement("a");
-          searchAction.className = "status-action";
-          searchAction.href = searchUrl;
-          searchAction.target = "_blank";
-          searchAction.rel = "noopener noreferrer";
-          searchAction.textContent = "Cari langsung di YouTube";
-          resultsContent.querySelector(".status-content").append(searchAction);
+        if (normalizedQuery.length > 120) {
+          resultMeta.textContent = "Kata kunci terlalu panjang.";
+          renderStatus("Kata kunci terlalu panjang", "Gunakan maksimal 120 karakter untuk pencarian video.");
           return;
         }
 
         activeController?.abort();
         activeController = new AbortController();
-        const params = new URLSearchParams({
-          part: "snippet",
-          type: "video",
-          maxResults: "12",
-          order: "relevance",
-          safeSearch: "strict",
-          videoEmbeddable: "true",
-          videoSyndicated: "true",
-          q: normalizedQuery,
-          key: apiKey
-        });
 
         try {
-          const response = await fetch(`https://www.googleapis.com/youtube/v3/search?${params}`, {
+          const response = await fetch(`/api/search?q=${encodeURIComponent(normalizedQuery)}`, {
             signal: activeController.signal
           });
           const data = await response.json();
           if (!response.ok) {
-            const apiError = data.error?.errors?.[0]?.reason;
-            if (apiError === "quotaExceeded" || apiError === "dailyLimitExceeded") {
-              throw new Error("Kuota pencarian YouTube hari ini sudah habis. Coba lagi nanti atau gunakan pencarian langsung di YouTube.");
-            }
-            if (apiError === "keyInvalid" || response.status === 400 || response.status === 403) {
-              throw new Error("API key tidak valid atau YouTube Data API belum diaktifkan. Periksa key dan pengaturan Google Cloud Console.");
-            }
-            throw new Error(data.error?.message || "Pencarian gagal. Coba lagi sebentar.");
+            throw new Error(data.message || "Pencarian gagal. Coba lagi sebentar.");
           }
 
           if (!Array.isArray(data.items) || data.items.length === 0) {
@@ -903,17 +1328,146 @@
         }
       }
 
-      function openPlayer(videoId, title) {
+      function openPlayer(videoId, title, video = {}) {
+        try {
+          saveWatchedVideo({
+            ...video,
+            id: videoId,
+            title
+          });
+        } catch (error) {
+          showToast(error.message);
+        }
+        if (activeView === "history") renderWatchHistory();
+
         playerTitle.textContent = title;
-        const params = new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0" });
+        const params = new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1" });
+        if (window.location.origin !== "null") params.set("origin", window.location.origin);
         playerFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params}`;
+        playerModal.classList.remove("player-docked");
         playerModal.hidden = false;
+        playerModal.setAttribute("role", "dialog");
+        playerModal.setAttribute("aria-modal", "true");
+        setMediaSession(title);
+        requestWakeLock();
         playerModal.querySelector("[data-close-player]").focus();
+      }
+
+      async function requestWakeLock() {
+        const wakeLockButton = document.querySelector("#wake-lock-button");
+        if (!("wakeLock" in navigator)) {
+          wakeLockButton.hidden = true;
+          return;
+        }
+
+        wakeLockButton.hidden = false;
+        try {
+          wakeLock = await navigator.wakeLock.request("screen");
+          wakeLockButton.setAttribute("aria-pressed", "true");
+          wakeLockButton.title = "Layar tetap menyala aktif";
+          wakeLock.addEventListener("release", () => {
+            wakeLock = null;
+            wakeLockButton.setAttribute("aria-pressed", "false");
+            wakeLockButton.title = "Layar tetap menyala";
+          });
+        } catch (error) {
+          console.warn("Screen Wake Lock tidak dapat diaktifkan.", error);
+          wakeLockButton.hidden = true;
+        }
+      }
+
+      async function releaseWakeLock() {
+        if (!wakeLock) return;
+        try {
+          await wakeLock.release();
+        } catch (error) {
+          console.warn("Screen Wake Lock tidak dapat dilepas.", error);
+        }
+        wakeLock = null;
+      }
+
+      function setMediaSession(title) {
+        if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title,
+          artist: "YouTube",
+          album: "njie movie",
+          artwork: [
+            { src: "./icon.svg", sizes: "192x192", type: "image/svg+xml" }
+          ]
+        });
+        navigator.mediaSession.playbackState = "playing";
+        const commands = {
+          play: "playVideo",
+          pause: "pauseVideo",
+          stop: "stopVideo",
+          seekbackward: "seekTo",
+          seekforward: "seekTo"
+        };
+        Object.entries(commands).forEach(([action, command]) => {
+          try {
+            navigator.mediaSession.setActionHandler(action, () => {
+              if (action === "seekbackward" || action === "seekforward") {
+                pendingSeek = action === "seekbackward" ? -10 : 10;
+                playerFrame.contentWindow?.postMessage(
+                  JSON.stringify({
+                    event: "command",
+                    func: "getCurrentTime",
+                    args: ""
+                  }),
+                  "https://www.youtube-nocookie.com"
+                );
+                return;
+              }
+              playerFrame.contentWindow?.postMessage(
+                JSON.stringify({ event: "command", func: command, args: "" }),
+                "https://www.youtube-nocookie.com"
+              );
+              navigator.mediaSession.playbackState = action === "play" ? "playing" : action === "pause" ? "paused" : "none";
+            });
+          } catch (error) {
+            console.warn(`Kontrol media session "${action}" tidak didukung.`, error);
+          }
+        });
+      }
+
+      function togglePlayerSize() {
+        const isDocked = playerModal.classList.toggle("player-docked");
+        const button = document.querySelector("#minimize-player-button");
+        if (isDocked) {
+          playerModal.setAttribute("role", "region");
+          playerModal.removeAttribute("aria-modal");
+          button.setAttribute("aria-label", "Perbesar pemutar");
+          button.title = "Perbesar pemutar";
+        } else {
+          playerModal.setAttribute("role", "dialog");
+          playerModal.setAttribute("aria-modal", "true");
+          button.setAttribute("aria-label", "Minimalkan, video tetap diputar");
+          button.title = "Minimalkan, video tetap diputar";
+        }
+        button.focus();
       }
 
       function closePlayer() {
         playerFrame.src = "";
         playerModal.hidden = true;
+        playerModal.classList.remove("player-docked");
+        playerModal.setAttribute("role", "dialog");
+        playerModal.setAttribute("aria-modal", "true");
+        playerCurrentTime = 0;
+        pendingSeek = 0;
+        releaseWakeLock();
+        if ("mediaSession" in navigator) {
+          navigator.mediaSession.metadata = null;
+          navigator.mediaSession.playbackState = "none";
+          ["play", "pause", "stop", "seekbackward", "seekforward"].forEach((action) => {
+            try {
+              navigator.mediaSession.setActionHandler(action, null);
+            } catch (error) {
+              console.warn(`Kontrol media session "${action}" tidak dapat dibersihkan.`, error);
+            }
+          });
+        }
         searchInput.focus();
       }
 
@@ -922,31 +1476,39 @@
         searchVideos(searchInput.value);
       });
 
+      resultsContent.addEventListener("click", (event) => {
+        const card = event.target.closest(".video-card");
+        if (!card || !resultsContent.contains(card)) return;
+        openPlayer(card.dataset.videoId, card.dataset.videoTitle, {
+          channelTitle: card.dataset.channelTitle,
+          thumbnailUrl: card.dataset.thumbnailUrl
+        });
+      });
+
+      document.querySelectorAll(".view-tab").forEach((tab) => {
+        tab.addEventListener("click", () => switchView(tab.dataset.view));
+      });
+      document.querySelector('[data-view="history"]').tabIndex = -1;
+
+      document.querySelector('[role="tablist"]').addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const tabs = Array.from(document.querySelectorAll(".view-tab"));
+        const currentIndex = tabs.indexOf(document.activeElement);
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const nextTab = tabs[(currentIndex + direction + tabs.length) % tabs.length];
+        nextTab.focus();
+        nextTab.click();
+      });
+
+      clearHistoryButton.addEventListener("click", clearWatchHistory);
+      updateHistoryCount();
+
       document.querySelectorAll(".query-chip").forEach((chip) => {
         chip.addEventListener("click", () => searchVideos(chip.dataset.query));
       });
 
       document.querySelector("#settings-button").addEventListener("click", openSettings);
-      settingsForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        settingsError.textContent = "";
-        const key = apiKeyInput.value.trim();
-        if (!key) {
-          settingsError.textContent = "Masukkan API key terlebih dahulu.";
-          apiKeyInput.focus();
-          return;
-        }
-        if (!setApiKey(key)) return;
-        closeSettings();
-        if (searchInput.value.trim()) searchVideos(searchInput.value);
-      });
-
-      document.querySelector("#remove-key-button").addEventListener("click", () => {
-        settingsError.textContent = "";
-        if (!removeApiKey()) return;
-        apiKeyInput.value = "";
-        settingsError.textContent = "API key sudah dihapus dari browser ini.";
-      });
 
       document.querySelectorAll("[data-close-modal]").forEach((button) => {
         button.addEventListener("click", closeSettings);
@@ -955,6 +1517,11 @@
         if (event.target === settingsModal) closeSettings();
       });
       document.querySelector("[data-close-player]").addEventListener("click", closePlayer);
+      document.querySelector("#minimize-player-button").addEventListener("click", togglePlayerSize);
+      document.querySelector("#wake-lock-button").addEventListener("click", () => {
+        if (wakeLock) releaseWakeLock();
+        else requestWakeLock();
+      });
       playerModal.addEventListener("click", (event) => {
         if (event.target === playerModal) closePlayer();
       });
@@ -973,6 +1540,12 @@
         if (!playerModal.hidden) closePlayer();
         else if (!installModal.hidden) closeInstallGuide();
         else if (!settingsModal.hidden) closeSettings();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && !playerModal.hidden && !wakeLock) {
+          requestWakeLock();
+        }
       });
 
       function updateConnectionStatus() {
@@ -1017,13 +1590,38 @@
         installButton.hidden = true;
       });
 
+      window.addEventListener("message", (event) => {
+        if (event.origin !== "https://www.youtube-nocookie.com") return;
+        let message;
+        try {
+          message = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        } catch {
+          return;
+        }
+        if (message.event === "infoDelivery" && Number.isFinite(message.info?.currentTime)) {
+          playerCurrentTime = message.info.currentTime;
+          if (pendingSeek) {
+            playerFrame.contentWindow?.postMessage(
+              JSON.stringify({
+                event: "command",
+                func: "seekTo",
+                args: [Math.max(0, playerCurrentTime + pendingSeek), true]
+              }),
+              "https://www.youtube-nocookie.com"
+            );
+            pendingSeek = 0;
+          }
+        }
+      });
+
       const heroArt = document.querySelector("#hero-art");
-      const orb = document.querySelector("#parallax-orb");
+      const parallaxPointerTarget = heroArt.parentElement;
+      const parallaxLayers = heroArt.querySelectorAll("[data-parallax-depth]");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-          console.error("Service worker VYBE gagal didaftarkan.", error);
+          console.error("Service worker njie movie gagal didaftarkan.", error);
         });
       }
 
@@ -1032,23 +1630,40 @@
         window.addEventListener("scroll", () => {
           if (scrollFrame) return;
           scrollFrame = window.requestAnimationFrame(() => {
-            orb.style.setProperty("--scroll-y", `${Math.min(window.scrollY * .16, 85)}px`);
+            parallaxLayers.forEach((layer) => {
+              const depth = Number(layer.dataset.parallaxDepth);
+              layer.style.setProperty("--scroll-y", `${Math.min(window.scrollY * .12 * depth, 70 * depth)}px`);
+            });
             scrollFrame = 0;
           });
         }, { passive: true });
       }
 
       if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion.matches) {
-        heroArt.addEventListener("pointermove", (event) => {
+        parallaxPointerTarget.addEventListener("pointermove", (event) => {
           const bounds = heroArt.getBoundingClientRect();
+          const isInsideArt = event.clientX >= bounds.left && event.clientX <= bounds.right
+            && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+          if (!isInsideArt) {
+            parallaxLayers.forEach((layer) => {
+              layer.style.removeProperty("--parallax-x");
+              layer.style.removeProperty("--parallax-y");
+            });
+            return;
+          }
           const x = (event.clientX - bounds.left) / bounds.width - .5;
           const y = (event.clientY - bounds.top) / bounds.height - .5;
-          orb.style.setProperty("--parallax-x", `${x * 18}px`);
-          orb.style.setProperty("--parallax-y", `${y * 14}px`);
+          parallaxLayers.forEach((layer) => {
+            const depth = Number(layer.dataset.parallaxDepth);
+            layer.style.setProperty("--parallax-x", `${x * 18 * depth}px`);
+            layer.style.setProperty("--parallax-y", `${y * 14 * depth}px`);
+          });
         });
-        heroArt.addEventListener("pointerleave", () => {
-          orb.style.removeProperty("--parallax-x");
-          orb.style.removeProperty("--parallax-y");
+        parallaxPointerTarget.addEventListener("pointerleave", () => {
+          parallaxLayers.forEach((layer) => {
+            layer.style.removeProperty("--parallax-x");
+            layer.style.removeProperty("--parallax-y");
+          });
         });
       }
     </script>

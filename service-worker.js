@@ -1,4 +1,4 @@
-const CACHE_NAME = "vybe-shell-v1";
+const CACHE_NAME = "vybe-shell-v4";
 const APP_ROOT = new URL("./", self.registration.scope);
 const APP_SHELL = [
   new URL("./", APP_ROOT).href,
@@ -31,6 +31,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith(new URL("./api/", APP_ROOT).pathname)) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

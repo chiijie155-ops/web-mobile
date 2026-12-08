@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "VYBE — Temukan videomu",
-  "short_name": "VYBE",
+  "name": "njie movie — Temukan videomu",
+  "short_name": "njie movie",
   "description": "Temukan dan putar video favoritmu dengan pengalaman mobile yang imersif.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#101014",
-  "theme_color": "#101014",
+  "background_color": "#fff7f7",
+  "theme_color": "#fff7f7",
   "categories": ["entertainment", "video"],
   "icons": [
     {
