@@ -4,7 +4,7 @@ njie movie adalah aplikasi web mobile untuk mencari dan memutar video YouTube, d
 
 ## Menjalankan aplikasi
 
-Jalankan `node server.js` dari folder proyek, lalu buka `http://localhost:8000`. Node.js 18 atau lebih baru diperlukan; tidak ada dependensi npm. Server menyajikan aplikasi sekaligus endpoint pencarian backend. Untuk deployment, sediakan variabel lingkungan `YOUTUBE_API_KEY` dan `PORT`; jangan masukkan key ke kode frontend atau repository. Service worker dan pemasangan PWA memerlukan HTTPS (atau `localhost`).
+Jalankan `node server.js` dari folder proyek, lalu buka `http://localhost:8000`. Node.js 18 atau lebih baru diperlukan; tidak ada dependensi npm. Server menyajikan aplikasi sekaligus endpoint pencarian backend. Di Vercel, folder `api/` menyediakan endpoint serverless; atur `YOUTUBE_API_KEY` di Project Settings → Environment Variables lalu deploy ulang. Untuk deployment Node.js mandiri, sediakan `YOUTUBE_API_KEY` dan `PORT`. Jangan masukkan key ke kode frontend atau repository. Service worker dan pemasangan PWA memerlukan HTTPS (atau `localhost`).
 
 Setelah dibuka melalui HTTPS, njie movie dapat dipasang ke layar utama. Browser yang mendukung pemasangan menampilkan tombol **Pasang**; di iPhone, tombol tersebut menampilkan langkah pemasangan dari Safari. Kerangka aplikasi tersedia saat offline setelah kunjungan pertama; pencarian dan pemutaran video tetap membutuhkan koneksi internet.
 
