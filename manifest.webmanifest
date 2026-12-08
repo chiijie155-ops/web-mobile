@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "VYBE — Temukan videomu",
+  "short_name": "VYBE",
+  "description": "Temukan dan putar video favoritmu dengan pengalaman mobile yang imersif.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
